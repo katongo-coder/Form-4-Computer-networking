@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form 4 ICT: Computer Networking - Mr. Katongo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f0f9ff; overflow-x: hidden; }
+        @keyframes scrollText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .scrolling-container { width: 100%; overflow: hidden; background: #0369a1; color: white; padding: 12px 0; position: fixed; top: 0; left: 0; z-index: 50; white-space: nowrap; }
+        .scrolling-text { display: inline-block; animation: scrollText 18s linear infinite; font-weight: 800; text-transform: uppercase; }
+        .selected { border-color: #0369a1 !important; background-color: #e0f2fe !important; }
+        @keyframes rotateTitle { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .rotating-section { display: flex; justify-content: center; margin-top: 3rem; margin-bottom: 1.5rem; }
+        .rotating-text { display: inline-block; animation: rotateTitle 15s linear infinite; transform-origin: center; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; padding: 0 !important; }
+            .print-card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; border-radius: 0 !important; }
+            .scrolling-container, .rotating-section { display: none !important; }
+        }
+    </style>
+</head>
+<body class="p-4 pt-24 min-h-screen flex flex-col items-center">
+    <div class="scrolling-container no-print">
+        <div class="scrolling-text">Prepared By Mr. Katongo • Form 4 ICT: 4.1 Computer Networking • 4.1.1 Introduction to Computer Networks • Mr. Katongo</div>
+    </div>
+
+    <div class="max-w-3xl w-full">
+        <div id="reg-box" class="bg-white p-10 rounded-[40px] shadow-2xl border border-sky-100 no-print">
+            <h2 class="text-2xl font-black text-sky-950 mb-2 uppercase">Learner's Registration</h2>
+            <p class="text-xs font-bold text-slate-400 mb-6 uppercase tracking-widest">Form 4 • Topic 4.1: Computer Networking (4.1.1.1)</p>
+            <input type="text" id="sName" placeholder="Enter Full Name (Required)" class="w-full p-4 mb-4 border rounded-2xl outline-none focus:ring-4 focus:ring-sky-100 transition">
+            <input type="text" id="sId" placeholder="Enter Learner's ID Number (Optional)" class="w-full p-4 mb-6 border rounded-2xl outline-none focus:ring-4 focus:ring-sky-100 transition">
+            <button onclick="start()" id="startB" disabled class="w-full bg-sky-700 text-white py-5 rounded-2xl font-black opacity-30 shadow-lg uppercase tracking-widest transition-all">Start Assessment</button>
+        </div>
+
+        <div id="quiz-box" class="hidden bg-white p-10 rounded-[40px] shadow-2xl border border-sky-100 no-print">
+            <div class="flex justify-between items-center mb-8 border-b pb-4">
+                <div class="bg-sky-50 px-4 py-2 rounded-full border border-sky-100"><span id="timer" class="font-black text-sky-700">00:00</span></div>
+                <span id="prog" class="text-xs font-black text-slate-400 uppercase tracking-widest"></span>
+            </div>
+            <h2 id="qText" class="text-2xl font-bold text-slate-800 mb-10 leading-tight"></h2>
+            <div id="opts" class="space-y-4"></div>
+            <div class="flex justify-end mt-10">
+                <button id="nextB" disabled class="bg-sky-700 text-white px-12 py-4 rounded-2xl font-black shadow-lg disabled:opacity-20 uppercase tracking-widest">Next Question</button>
+            </div>
+        </div>
+
+        <div id="res-box" class="hidden space-y-8">
+            <div class="bg-white p-10 rounded-[40px] shadow-2xl border-b-[12px] border-sky-700 print-card">
+                <h2 class="text-3xl font-black text-slate-800 text-center uppercase mb-1 tracking-tight">Official ICT Report</h2>
+                <p class="text-center font-black text-sky-700 uppercase tracking-[0.2em] text-[10px] mb-1">FORM 4 • TOPIC 4.1: COMPUTER NETWORKING</p>
+                <p class="text-center font-black text-sky-700 uppercase tracking-[0.2em] text-[10px] mb-8">Approved By Mr. Katongo</p>
+
+                <div class="grid grid-cols-2 gap-4 mb-8 bg-slate-50 p-6 rounded-3xl border border-sky-100">
+                    <div><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Learner's Name:</p><p id="rn" class="font-black text-slate-800 text-lg"></p></div>
+                    <div><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Learner's ID:</p><p id="ri" class="font-black text-slate-800 text-lg"></p></div>
+                    <div class="mt-2"><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Attempt(s):</p><p id="ra" class="font-black text-sky-700"></p></div>
+                    <div class="mt-2"><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Time Taken:</p><p id="rt" class="font-black text-slate-800"></p></div>
+                </div>
+
+                <div class="text-center py-4">
+                    <p class="text-7xl font-black text-sky-700 mb-2"><span id="pct"></span>%</p>
+                    <p class="text-xl font-bold text-slate-700 uppercase">Score: <span id="raw"></span></p>
+                    <p id="grade" class="mt-6 inline-block px-8 py-2 rounded-full font-black text-sm uppercase tracking-widest"></p>
+                    <p id="auto-status" class="mt-4 text-[10px] font-bold text-slate-400 uppercase italic">Processing The Results...</p>
+                </div>
+
+                <div class="mt-8 p-6 bg-sky-50 rounded-3xl border border-sky-100 italic">
+                    <p class="text-[10px] font-black text-sky-700 uppercase tracking-widest mb-2">Teacher's Remarks:</p>
+                    <p id="remarks" class="text-slate-700 font-semibold leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mt-10 no-print">
+                    <button id="submitBtn" onclick="submitToSheets()" class="bg-orange-500 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl hover:bg-orange-600 transition-all">Manual Submit</button>
+                    <button onclick="window.print()" class="bg-sky-700 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl">Download/Print PDF</button>
+                    <button onclick="restart()" class="bg-slate-800 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl">Retake Quiz</button>
+                </div>
+
+                <!-- Hidden affiliate banner (shown only after quiz finishes, hidden on retake & print) -->
+                <div id="affiliate-banner" class="hidden mt-8 p-6 bg-sky-50 rounded-3xl border border-sky-100 text-center no-print">
+                    <p class="text-sm font-bold text-slate-700 mb-3">
+                        For Teachers &amp; Business Owners: Promoting a school, tutoring service, or shop online?
+                    </p>
+                    <a href="https://getstartedtiktok.partnerlinks.io/egmrswqbskhx"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-block bg-slate-900 text-white px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-slate-800 transition-all">
+                        Get Started with TikTok Ads
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white p-10 rounded-[40px] shadow-xl border border-sky-100 print-card">
+                <h3 class="text-xl font-black text-slate-800 mb-8 border-b pb-4">Performance Review</h3>
+                <div id="revList" class="space-y-6"></div>
+                <div class="mt-12 pt-8 border-t text-center">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">ICT • Prepared by Mr. Katongo</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="rotating-section no-print">
+        <div class="rotating-text bg-white px-10 py-5 rounded-full shadow-lg border-2 border-sky-100 font-black text-sky-700 uppercase text-xs tracking-widest">Prepared By Mr. Katongo</div>
+    </footer>
+    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-6 no-print">&copy; <span id="copyYear">2026</span> Prepared By Mr. Katongo</p>
+
+    <script>
+        const data = [
+            {
+                question: "What is a computer network?",
+                correctText: "Two or more connected devices that share data, resources, and services",
+                rationale: "Networking links computers and mobile devices so they can exchange data and share printers or internet access.",
+                answerOptions: [
+                    { text: "Two or more connected devices that share data, resources and services", isCorrect: true },
+                    { text: "A single desktop monitor without cables", isCorrect: false },
+                    { text: "A spreadsheet program used for marks", isCorrect: false },
+                    { text: "A battery backup unit for servers", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which network type typically covers a single room, home or school building?",
+                correctText: "LAN (Local Area Network)",
+                rationale: "A LAN connects devices within a limited local area such as a home, classroom or school campus.",
+                answerOptions: [
+                    { text: "LAN (Local Area Network)", isCorrect: true },
+                    { text: "WAN (Wide Area Network)", isCorrect: false },
+                    { text: "PAN (Personal Area Network)", isCorrect: false },
+                    { text: "USB Bus", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which network spans large geographical distances, such as cities or countries?",
+                correctText: "WAN (Wide Area Network)",
+                rationale: "WANs interconnect multiple LANs over wide areas; the Internet is the largest example of a WAN.",
+                answerOptions: [
+                    { text: "PAN (Personal Area Network)", isCorrect: false },
+                    { text: "WAN (Wide Area Network)", isCorrect: true },
+                    { text: "Bluetooth Link", isCorrect: false },
+                    { text: "Screen Cast", isCorrect: false }
+                ]
+            },
+            {
+                question: "Connecting wireless earbuds or a smartwatch to your phone forms a:",
+                correctText: "PAN (Personal Area Network)",
+                rationale: "A PAN operates over a very short range—typically a few metres—around one user.",
+                answerOptions: [
+                    { text: "WAN (Wide Area Network)", isCorrect: false },
+                    { text: "PAN (Personal Area Network)", isCorrect: true },
+                    { text: "Campus Backbone", isCorrect: false },
+                    { text: "Domain Controller", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which connection medium uses pulses of light to transmit data at very high speeds over long distances?",
+                correctText: "Optical (fibre-optic) cable",
+                rationale: "Fibre-optic cables carry data as light signals, resisting electromagnetic interference and supporting long spans.",
+                answerOptions: [
+                    { text: "Optical (fibre-optic) cable", isCorrect: true },
+                    { text: "Unshielded mouse mat", isCorrect: false },
+                    { text: "Thermal receipt paper", isCorrect: false },
+                    { text: "Infrared remote cover", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which feature distinguishes a wired network connection from a wireless one?",
+                correctText: "Physical cables such as twisted-pair Ethernet carry signals between devices",
+                rationale: "Wired connections use physical conductors (like Ethernet cables), whereas wireless links use radio waves.",
+                answerOptions: [
+                    { text: "Physical cables such as twisted-pair Ethernet carry signals between devices", isCorrect: true },
+                    { text: "It can only work on smartphones", isCorrect: false },
+                    { text: "It never requires network interface hardware", isCorrect: false },
+                    { text: "It deletes IP addresses automatically", isCorrect: false }
+                ]
+            },
+            {
+                question: "What does turning on a mobile hotspot allow you to do?",
+                correctText: "Share your phone's cellular internet connection with nearby Wi-Fi devices",
+                rationale: "Hot-spotting turns a smartphone into a portable wireless access point for laptops, tablets or other phones.",
+                answerOptions: [
+                    { text: "Share your phone's cellular internet connection with nearby Wi-Fi devices", isCorrect: true },
+                    { text: "Permanently format the SIM card", isCorrect: false },
+                    { text: "Replace a motherboard BIOS chip", isCorrect: false },
+                    { text: "Convert a printer into a scanner", isCorrect: false }
+                ]
+            },
+            {
+                question: "Using a data cable to share a smartphone's internet connection with a PC is called:",
+                correctText: "USB tethering",
+                rationale: "USB tethering shares mobile data over a physical USB cable while often charging the phone at the same time.",
+                answerOptions: [
+                    { text: "USB tethering", isCorrect: true },
+                    { text: "Screen casting", isCorrect: false },
+                    { text: "Port mirroring", isCorrect: false },
+                    { text: "Packet sniffing", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which device-connection activity mirrors a phone or laptop display onto a TV or projector?",
+                correctText: "Screen casting",
+                rationale: "Screen casting transmits audio and video wirelessly from a source device to a larger display.",
+                answerOptions: [
+                    { text: "Screen casting", isCorrect: true },
+                    { text: "DHCP leasing", isCorrect: false },
+                    { text: "Cable crimping", isCorrect: false },
+                    { text: "MAC spoofing", isCorrect: false }
+                ]
+            },
+            {
+                question: "Why are network protocols (such as TCP/IP, HTTP/HTTPS and DNS) essential?",
+                correctText: "They define standard rules so different devices can communicate reliably",
+                rationale: "Protocols govern formatting, addressing, routing and error checking so hardware and software from different vendors interoperate.",
+                answerOptions: [
+                    { text: "They define standard rules so different devices can communicate reliably", isCorrect: true },
+                    { text: "They physically cool routers without fans", isCorrect: false },
+                    { text: "They eliminate the need for network addressing", isCorrect: false },
+                    { text: "They convert RAM into permanent storage", isCorrect: false }
+                ]
+            },
+
+            {
+                question: "Which short-range wireless technology is commonly used for pairing headphones, keyboards or small file transfers?",
+                correctText: "Bluetooth",
+                rationale: "Bluetooth creates low-power personal area links between nearby devices without needing a router.",
+                answerOptions: [
+                    { text: "Bluetooth", isCorrect: true },
+                    { text: "HDMI", isCorrect: false },
+                    { text: "SATA", isCorrect: false },
+                    { text: "BIOS", isCorrect: false }
+                ]
+            },
+            {
+                question: "What is the main job of a router in a computer network?",
+                correctText: "Forwarding data packets between different networks, such as a LAN and the Internet",
+                rationale: "Routers determine paths using IP addresses so traffic reaches destinations outside the local network.",
+                answerOptions: [
+                    { text: "Forwarding data packets between different networks, such as a LAN and the Internet", isCorrect: true },
+                    { text: "Printing hard copies of spreadsheets", isCorrect: false },
+                    { text: "Defragmenting a hard disk drive", isCorrect: false },
+                    { text: "Converting AC mains into DC battery power", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which networking device connects multiple wired computers within the same LAN and forwards frames to the intended port?",
+                correctText: "Network switch",
+                rationale: "Switches inspect MAC addresses to send frames directly to the target device rather than flooding every port.",
+                answerOptions: [
+                    { text: "Network switch", isCorrect: true },
+                    { text: "Webcam", isCorrect: false },
+                    { text: "Surge protector", isCorrect: false },
+                    { text: "Optical mouse", isCorrect: false }
+                ]
+            },
+            {
+                question: "What does DNS (Domain Name System) do on the Internet?",
+                correctText: "Translates human-readable domain names into IP addresses",
+                rationale: "Users type names like example.org and DNS resolves them to numerical IP addresses used for routing.",
+                answerOptions: [
+                    { text: "Translates human-readable domain names into IP addresses", isCorrect: true },
+                    { text: "Encrypts hard drives with a physical key", isCorrect: false },
+                    { text: "Cleans dust from cooling fans", isCorrect: false },
+                    { text: "Compresses video files into ZIP archives", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which protocol secures web traffic by encrypting communication between a browser and a web server?",
+                correctText: "HTTPS",
+                rationale: "HTTPS runs HTTP over TLS/SSL encryption so credentials and page data are protected in transit.",
+                answerOptions: [
+                    { text: "HTTPS", isCorrect: true },
+                    { text: "FTP-Plain", isCorrect: false },
+                    { text: "VGA", isCorrect: false },
+                    { text: "PS/2", isCorrect: false }
+                ]
+            },
+            {
+                question: "What is the role of DHCP (Dynamic Host Configuration Protocol)?",
+                correctText: "Automatically assigning IP addresses and network settings to devices joining a network",
+                rationale: "DHCP prevents manual address conflicts by leasing IP configurations automatically.",
+                answerOptions: [
+                    { text: "Automatically assigning IP addresses and network settings to devices joining a network", isCorrect: true },
+                    { text: "Scanning paper documents into PDF files", isCorrect: false },
+                    { text: "Installing operating system updates offline", isCorrect: false },
+                    { text: "Measuring monitor refresh rates", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which hardware component gives a computer or laptop the ability to connect to a network?",
+                correctText: "Network Interface Card (NIC) / wireless adapter",
+                rationale: "A NIC—wired Ethernet or Wi-Fi—handles physical and link-layer network communication.",
+                answerOptions: [
+                    { text: "Network Interface Card (NIC) / wireless adapter", isCorrect: true },
+                    { text: "Power supply rail", isCorrect: false },
+                    { text: "CMOS coin cell", isCorrect: false },
+                    { text: "Thermal paste tube", isCorrect: false }
+                ]
+            },
+
+             {
+                question: "Why is setting a strong password (e.g., WPA2/WPA3) on a mobile hotspot important?",
+                correctText: "It prevents unauthorized users from accessing your connection or intercepting traffic",
+                rationale: "Unsecured hotspots expose your data cap and can allow nearby devices to probe or eavesdrop on traffic.",
+                answerOptions: [
+                    { text: "It prevents unauthorized users from accessing your connection or intercepting traffic", isCorrect: true },
+                    { text: "It doubles the physical length of Ethernet cables", isCorrect: false },
+                    { text: "It removes the need for a SIM card", isCorrect: false },
+                    { text: "It stops browsers from caching images", isCorrect: false }
+                ]
+            },
+            {
+                question: "What is a key advantage of a wired Ethernet connection over Wi-Fi in a computer lab?",
+                correctText: "More consistent speeds and lower interference from walls or nearby radios",
+                rationale: "Shielded/twisted-pair cables avoid many wireless signal drops, though Wi-Fi offers greater mobility.",
+                answerOptions: [
+                    { text: "More consistent speeds and lower interference from walls or nearby radios", isCorrect: true },
+                    { text: "It works anywhere in the country without infrastructure", isCorrect: false },
+                    { text: "It never needs an IP address", isCorrect: false },
+                    { text: "It eliminates malware automatically", isCorrect: false }
+                ]
+            },
+            {
+                question: "Which statement best describes TCP/IP in networking?",
+                correctText: "The core suite of protocols that breaks data into packets, addresses them and ensures reliable delivery",
+                rationale: "IP handles addressing and routing across networks, while TCP manages ordered, reliable delivery.",
+                answerOptions: [
+                    { text: "The core suite of protocols that breaks data into packets, addresses them and ensures reliable delivery", isCorrect: true },
+                    { text: "A hardware standard for laptop chargers", isCorrect: false },
+                    { text: "A file format for audio recordings", isCorrect: false },
+                    { text: "A text-editing shortcut in Word", isCorrect: false }
+                ]
+            }
+        ];
+
+        const currentYear = new Date().getFullYear();
+        document.getElementById('copyYear').innerText = currentYear > 2026 ? `2026–${currentYear}` : '2026';
+
+        let cur = 0, score = 0, history = [], t = 0, tInt, attempts = 0;
+        const iN = document.getElementById('sName'), iI = document.getElementById('sId'), sB = document.getElementById('startB');
+
+        const validate = () => {
+            sB.disabled = !(iN.value.trim().length > 0);
+            sB.style.opacity = sB.disabled ? '0.3' : '1';
+        };
+        iN.oninput = validate;
+
+        function start() {
+            attempts++;
+            document.getElementById('reg-box').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+            startTimer();
+            show();
+        }
+
+        function startTimer() {
+            t = 0;
+            clearInterval(tInt);
+            tInt = setInterval(() => {
+                t++;
+                const m = Math.floor(t / 60).toString().padStart(2, '0');
+                const s = (t % 60).toString().padStart(2, '0');
+                document.getElementById('timer').innerText = `${m}:${s}`;
+            }, 1000);
+        }
+
+        function show() {
+            const q = data[cur];
+            document.getElementById('nextB').disabled = true;
+            document.getElementById('prog').innerText = `Progress: ${cur + 1} / ${data.length}`;
+            document.getElementById('qText').innerText = q.question;
+            const oD = document.getElementById('opts');
+            oD.innerHTML = '';
+
+            [...q.answerOptions].sort(() => Math.random() - 0.5).forEach(o => {
+                const b = document.createElement('button');
+                b.className = "w-full text-left p-5 border-2 border-slate-100 rounded-3xl font-bold text-slate-700 transition hover:border-sky-300 hover:bg-slate-50";
+                b.innerText = o.text;
+                b.onclick = () => {
+                    Array.from(oD.children).forEach(c => c.classList.remove('selected'));
+                    b.classList.add('selected');
+                    b.dataset.c = o.isCorrect;
+                    b.dataset.t = o.text;
+                    document.getElementById('nextB').disabled = false;
+                };
+                oD.appendChild(b);
+            });
+        }
+
+        document.getElementById('nextB').onclick = () => {
+            const sel = document.querySelector('.selected');
+            const isC = sel.dataset.c === "true";
+            if (isC) score++;
+            history.push({ q: data[cur].question, u: sel.dataset.t, c: data[cur].correctText, r: data[cur].rationale, isC });
+            cur++;
+            if (cur < data.length) show(); else finish();
+        };
+
+        function finish() {
+            clearInterval(tInt);
+            document.getElementById('quiz-box').classList.add('hidden');
+            document.getElementById('res-box').classList.remove('hidden');
+            document.getElementById('affiliate-banner').classList.remove('hidden');
+
+            const p = Math.round((score / data.length) * 100);
+            const name = iN.value.trim();
+
+            let remText = "";
+            if (p === 100) remText = `Outstanding, ${name}! You demonstrate strong understanding of networks, media, tethering and protocols.`;
+            else if (p >= 80) remText = `Great work, ${name}. You clearly distinguish LAN, WAN, PAN, connection types and key protocols.`;
+            else if (p >= 50) remText = `Good effort, ${name}. You passed—review the rationales below to reinforce networking concepts.`;
+            else remText = `${name}, revise LAN/WAN/PAN, wired/wireless/optical media and network protocols, then retake the quiz.`;
+
+            document.getElementById('pct').innerText = p;
+            document.getElementById('raw').innerText = `${score} / ${data.length}`;
+            document.getElementById('rn').innerText = name;
+            document.getElementById('ri').innerText = iI.value.trim() || "Not Provided";
+            document.getElementById('ra').innerText = attempts;
+            document.getElementById('rt').innerText = document.getElementById('timer').innerText;
+            document.getElementById('remarks').innerText = remText;
+
+            const g = document.getElementById('grade');
+            g.innerText = p >= 50 ? "STATUS: PASSED" : "STATUS: NEEDS REVIEW";
+            g.className = `mt-6 inline-block px-8 py-2 rounded-full font-black text-sm uppercase tracking-widest ${p >= 50 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`;
+
+            const list = document.getElementById('revList');
+            list.innerHTML = '';
+            history.forEach((h, i) => {
+                const d = document.createElement('div');
+                d.className = `p-8 rounded-[40px] shadow-xl border-l-[10px] print-card ${h.isC ? 'border-green-500 bg-green-50/40' : 'border-red-500 bg-red-50/40'}`;
+                d.innerHTML = `
+                    <p class="font-black text-lg text-slate-800">${i + 1}. ${h.q}</p>
+                    <div class="mt-4 space-y-2">
+                        <p class="text-sm"><b>Learner's Choice:</b> ${h.u} ${h.isC ? '✅' : '❌'}</p>
+                        ${!h.isC ? `<p class="text-sm text-green-700"><b>Correct Answer:</b> ${h.c}</p>` : ''}
+                    </div>
+                    <div class="mt-6 p-4 bg-sky-50/70 rounded-2xl border border-sky-100 text-xs italic text-slate-600">
+                        <b class="text-sky-700 uppercase tracking-widest block mb-1">Mr. Katongo's Rationale:</b> ${h.r}
+                    </div>`;
+                list.appendChild(d);
+            });
+
+            // AUTOMATIC SUBMISSION TO GOOGLE SHEETS
+            submitToSheets(true);
+        }
+
+        function submitToSheets(isAuto = false) {
+            const btn = document.getElementById('submitBtn');
+            const statusEl = document.getElementById('auto-status');
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbzgT05HBRdUdtZNJMrbs6674BaAqC3NTOpdEIhDJGEQYQb871YIooRED5BwyU4ce-Jl/exec';
+
+            if (!isAuto) {
+                btn.innerText = "Processing...";
+                btn.disabled = true;
+            }
+
+            const payload = {
+                name: iN.value.trim(),
+                sid: iI.value.trim() || "N/A",
+                pct: Math.round((score / data.length) * 100),
+                duration: document.getElementById('timer').innerText,
+                subject: "Form 4 ICT - 4.1 Computer Networking"
+            };
+
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                cache: 'no-cache',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(() => {
+                if (isAuto) {
+                    statusEl.innerText = "Results auto-processed successfully ✅";
+                    statusEl.className = "mt-4 text-[10px] font-bold text-green-600 uppercase italic";
+                }
+                btn.innerText = "Processed ✅";
+                btn.classList.replace('bg-orange-500', 'bg-green-600');
+                btn.disabled = true;
+            }).catch(error => {
+                console.error("Error:", error);
+                if (isAuto) {
+                    statusEl.innerText = "Auto-Sync failed. Please use manual button.";
+                    statusEl.className = "mt-4 text-[10px] font-bold text-red-500 uppercase italic";
+                } else {
+                    btn.innerText = "Retry Processing";
+                    btn.disabled = false;
+                    alert("Verification failed. Check your connection.");
+                }
+            });
+        }
+
+        function restart() {
+            attempts++;
+            cur = 0;
+            score = 0;
+            history = [];
+            t = 0;
+
+            document.getElementById('timer').innerText = "00:00";
+            document.getElementById('auto-status').innerText = "Attempting automatic processing...";
+            document.getElementById('auto-status').className = "mt-4 text-[10px] font-bold text-slate-400 uppercase italic";
+            document.getElementById('submitBtn').innerText = "Manual Processing";
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').className = "bg-orange-500 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl hover:bg-orange-600 transition-all";
+
+            // Hide the results box and affiliate banner for the new attempt
+            document.getElementById('res-box').classList.add('hidden');
+            document.getElementById('affiliate-banner').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+
+            startTimer();
+            show();
+        }
+    </script>
+</body>
+</html>
