@@ -70,7 +70,7 @@
                 </div>
 
                 <div class="mt-8 p-6 bg-sky-50 rounded-3xl border border-sky-100 italic">
-                    <p class="text-[10px] font-black text-sky-700 uppercase tracking-widest mb-2">Teacher's Remarks:</p>
+                    <p class="text-[10px] font-black text-sky-700 uppercase tracking-widest mb-2">Mr Katongo's Remarks:</p>
                     <p id="remarks" class="text-slate-700 font-semibold leading-relaxed"></p>
                 </div>
 
@@ -83,7 +83,7 @@
                 <!-- Hidden affiliate banner (shown only after quiz finishes, hidden on retake & print) -->
                 <div id="affiliate-banner" class="hidden mt-8 p-6 bg-sky-50 rounded-3xl border border-sky-100 text-center no-print">
                     <p class="text-sm font-bold text-slate-700 mb-3">
-                        For Teachers &amp; Business Owners: Promoting a school, tutoring service, or shop online?
+                        For Teachers &amp; Business Owners: Promoting a school, tutoring service or shop online?
                     </p>
                     <a href="https://getstartedtiktok.partnerlinks.io/egmrswqbskhx"
                        target="_blank"
@@ -107,13 +107,13 @@
     <footer class="rotating-section no-print">
         <div class="rotating-text bg-white px-10 py-5 rounded-full shadow-lg border-2 border-sky-100 font-black text-sky-700 uppercase text-xs tracking-widest">Prepared By Mr. Katongo</div>
     </footer>
-    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-6 no-print">&copy; <span id="copyYear">2026</span> Prepared By Mr. Katongo</p>
+    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-6 no-print">&copy; <span id="copyYear">2027/span> Prepared By Mr. Katongo</p>
 
     <script>
         const data = [
             {
                 question: "What is a computer network?",
-                correctText: "Two or more connected devices that share data, resources, and services",
+                correctText: "Two or more connected devices that share data, resources and services",
                 rationale: "Networking links computers and mobile devices so they can exchange data and share printers or internet access.",
                 answerOptions: [
                     { text: "Two or more connected devices that share data, resources and services", isCorrect: true },
@@ -246,10 +246,10 @@
             },
             {
                 question: "Which networking device connects multiple wired computers within the same LAN and forwards frames to the intended port?",
-                correctText: "Network switch",
+                correctText: "Switch",
                 rationale: "Switches inspect MAC addresses to send frames directly to the target device rather than flooding every port.",
                 answerOptions: [
-                    { text: "Network switch", isCorrect: true },
+                    { text: "Switch", isCorrect: true },
                     { text: "Webcam", isCorrect: false },
                     { text: "Surge protector", isCorrect: false },
                     { text: "Optical mouse", isCorrect: false }
@@ -433,7 +433,7 @@
                 d.innerHTML = `
                     <p class="font-black text-lg text-slate-800">${i + 1}. ${h.q}</p>
                     <div class="mt-4 space-y-2">
-                        <p class="text-sm"><b>Learner's Choice:</b> ${h.u} ${h.isC ? '✅' : '❌'}</p>
+                        <p class="text-sm"><b>https://${name}'s Choice:</b> ${h.u} ${h.isC ? '✅' : '❌'}</p>
                         ${!h.isC ? `<p class="text-sm text-green-700"><b>Correct Answer:</b> ${h.c}</p>` : ''}
                     </div>
                     <div class="mt-6 p-4 bg-sky-50/70 rounded-2xl border border-sky-100 text-xs italic text-slate-600">
@@ -481,7 +481,7 @@
             }).catch(error => {
                 console.error("Error:", error);
                 if (isAuto) {
-                    statusEl.innerText = "Auto-Sync failed. Please use manual button.";
+                    statusEl.innerText = "Auto-processing failed. Please use manual button.";
                     statusEl.className = "mt-4 text-[10px] font-bold text-red-500 uppercase italic";
                 } else {
                     btn.innerText = "Retry Processing";
